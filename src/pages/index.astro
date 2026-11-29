@@ -8,11 +8,12 @@ import { ChatIntroduction } from "@/components/Elements/ChatIntroduction"
 import { Button } from "@/components/ui/Button"
 import { BaseLayout } from "@/layouts/BaseLayout"
 import { getPosts } from "@/lib/posts"
+import ridaisaiImage from "../content/posts/ridaisai-2026/IMG_20261120_101346860.jpg" //16行目で画像を読み込むためのimport。画像を変更する場合はここを変更してください。
 
 const featuredItems: FeaturedItem[] = [
   {
     title: "理大祭",
-    image: "src/content/posts/ridaisai-2026/IMG_20261120_101346860.jpg",
+    image: ridaisaiImage.src,
     link: "/posts/ridaisai-2026",
   },
   {
