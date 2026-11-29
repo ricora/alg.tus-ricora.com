@@ -29,6 +29,18 @@ const tocHeadings = headings.filter((heading) => heading.depth === 2 || heading.
     <article class="w-full">
       <header class="mx-auto flex max-w-screen-md flex-col items-center gap-6">
         <h1 class="text-4xl font-bold" data-pagefind-meta="title">{page.data.title}</h1>
+        {
+          page.filePath && (
+            <a
+              href={`https://github.com/ricora/alg.tus-ricora.com/edit/main/${page.filePath}`}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="inline-flex items-center gap-2 rounded-md border border-current px-3 py-1.5 text-sm opacity-80 hover:opacity-100"
+            >
+              GitHubで編集する
+            </a>
+          )
+        }
       </header>
       <div class="mt-16 flex flex-row justify-center gap-5">
         <section class="prose w-full max-w-screen-md dark:prose-invert">
