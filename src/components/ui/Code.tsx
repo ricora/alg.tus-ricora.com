@@ -11,7 +11,6 @@ export const Code = (props: CodeProps) => {
 
 type CodeVariantProps = VariantProps<typeof styles>
 
-// eslint-disable-next-line tailwindcss/no-custom-classname
 const styles = tv(
   {
     base: "not-prose code",

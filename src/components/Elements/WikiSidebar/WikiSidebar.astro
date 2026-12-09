@@ -24,55 +24,51 @@ const { sections, variant, currentId } = Astro.props
 >
   {variant === "panel" && <div class="mb-3 text-lg font-bold">ページ一覧</div>}
   <ul class="flex flex-col gap-3">
-    {
-      sections.map((section) => {
-        const hasCurrent = currentId !== undefined
-        const isCurrentSection = hasCurrent && section.id === currentId
-        const isOpen = hasCurrent && (section.id === currentId || section.pages.some((page) => page.id === currentId))
+    {sections.map((section) => {
+      const hasCurrent = currentId !== undefined
+      const isCurrentSection = hasCurrent && section.id === currentId
+      const isOpen = hasCurrent && (section.id === currentId || section.pages.some((page) => page.id === currentId))
 
-        return (
-          <li>
-            <details open={!hasCurrent || isOpen} class="wiki-section group/section">
-              <summary class="flex cursor-pointer list-none items-center justify-between rounded px-2 py-1 font-semibold text-fg-muted transition hover:bg-bg-subtle hover:text-fg-default [&::-webkit-details-marker]:hidden">
-                <span class:list={["flex-1 pr-2", isCurrentSection ? "text-fg-default" : "text-fg-muted"]}>
-                  {section.title}
-                </span>
-                <span class="ml-2 shrink-0 text-fg-muted" aria-hidden="true">
-                  <Icon name="tabler:chevron-down" class="size-4 transition-transform group-open/section:rotate-180" />
-                </span>
-              </summary>
-              <div class="grid grid-rows-[0fr] opacity-0 transition-[grid-template-rows,opacity,margin] duration-200 ease-out group-open/section:mt-2 group-open/section:grid-rows-[1fr] group-open/section:opacity-100">
-                <div class="overflow-hidden">
-                  <ul class="flex flex-col gap-1 pl-2">
-                    {section.id && (
-                      <li>
-                        <a
-                          href={toWikiHref(section.id)}
-                          aria-current={isCurrentSection ? "page" : undefined}
-                          class="block rounded px-2 py-1 text-sm text-fg-muted transition hover:bg-bg-subtle hover:text-fg-default aria-[current=page]:bg-bg-subtle aria-[current=page]:font-semibold aria-[current=page]:text-fg-default"
-                        >
-                          {section.title}
-                        </a>
-                      </li>
-                    )}
-                    {section.pages.map((page) => (
-                      <li>
-                        <a
-                          href={toWikiHref(page.id)}
-                          aria-current={page.id === currentId ? "page" : undefined}
-                          class="block rounded px-2 py-1 text-sm text-fg-muted transition hover:bg-bg-subtle hover:text-fg-default aria-[current=page]:bg-bg-subtle aria-[current=page]:font-semibold aria-[current=page]:text-fg-default"
-                        >
-                          {page.title}
-                        </a>
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-              </div>
-            </details>
-          </li>
-        )
-      })
-    }
+      return <li>
+        <details open={!hasCurrent || isOpen} class="wiki-section group/section">
+          <summary
+            class="flex cursor-pointer list-none items-center justify-between rounded-sm px-2 py-1 font-semibold text-fg-muted transition hover:bg-bg-subtle hover:text-fg-default [&::-webkit-details-marker]:hidden"
+          >
+            <span class:list={["flex-1 pr-2", isCurrentSection ? "text-fg-default" : "text-fg-muted"]}>
+              {section.title}
+            </span>
+            <span class="ml-2 shrink-0 text-fg-muted" aria-hidden="true">
+              <Icon name="tabler:chevron-down" class="size-4 transition-transform group-open/section:rotate-180" />
+            </span>
+          </summary>
+          <div
+            class="grid grid-rows-[0fr] opacity-0 transition-[grid-template-rows,opacity,margin] duration-200 ease-out group-open/section:mt-2 group-open/section:grid-rows-[1fr] group-open/section:opacity-100"
+          >
+            <div class="overflow-hidden">
+              <ul class="flex flex-col gap-1 pl-2">
+                {section.id && <li>
+                  <a
+                    href={toWikiHref(section.id)}
+                    aria-current={isCurrentSection ? "page" : undefined}
+                    class="block rounded-sm px-2 py-1 text-sm text-fg-muted transition hover:bg-bg-subtle hover:text-fg-default aria-[current=page]:bg-bg-subtle aria-[current=page]:font-semibold aria-[current=page]:text-fg-default"
+                  >
+                    {section.title}
+                  </a>
+                </li>}
+                {section.pages.map((page) => <li>
+                  <a
+                    href={toWikiHref(page.id)}
+                    aria-current={page.id === currentId ? "page" : undefined}
+                    class="block rounded-sm px-2 py-1 text-sm text-fg-muted transition hover:bg-bg-subtle hover:text-fg-default aria-[current=page]:bg-bg-subtle aria-[current=page]:font-semibold aria-[current=page]:text-fg-default"
+                  >
+                    {page.title}
+                  </a>
+                </li>)}
+              </ul>
+            </div>
+          </div>
+        </details>
+      </li>
+    })}
   </ul>
 </nav>

@@ -4,18 +4,43 @@ import tseslint from "typescript-eslint"
 import gitignore from "eslint-config-flat-gitignore"
 import eslintConfigPrettier from "eslint-config-prettier"
 import globals from "globals"
-import typescriptESLintParser from "@typescript-eslint/parser"
-import astroESLintParser from "astro-eslint-parser"
-// @ts-expect-error eslint-plugin-tailwindcss doesn't have typescript types: https://github.com/francoismassart/eslint-plugin-tailwindcss/issues/371
+import { defineConfig } from "eslint/config"
 import tailwind from "eslint-plugin-tailwindcss"
 import astro from "eslint-plugin-astro"
 
-const globalConfig = tseslint.config(
+const tailwindRecommended = /** @type {import("eslint").Linter.Config} */ (tailwind.configs.recommended)
+
+export default defineConfig(
   gitignore(),
   eslint.configs.recommended,
   eslintConfigPrettier,
   tseslint.configs.recommended,
-  ...tailwind.configs["flat/recommended"],
+  {
+    ...tailwindRecommended,
+    // eslint-plugin-tailwindcss v4 の推奨設定は .astro ファイルを対象に含まないため、明示的に追加する
+    files: [...(tailwindRecommended.files ?? []), "**/*.astro"],
+    settings: {
+      tailwindcss:
+        /** @type {import("eslint-plugin-tailwindcss").PluginSettings} */
+        ({
+          cssConfigPath: "./src/styles/global.css",
+        }),
+    },
+    rules: {
+      ...tailwindRecommended.rules,
+      "tailwindcss/no-custom-classname": [
+        "warn",
+        {
+          whitelist: [
+            // src/styles/park-ui/ で定義されている Park UI のクラス
+            "(button|code|drawer|switchRecipe|tooltip)(__[a-zA-Z]+)?(--[a-zA-Z]+_[a-zA-Z0-9]+)?",
+            // @tailwindcss/typography のクラス
+            "not-prose",
+          ],
+        },
+      ],
+    },
+  },
   {
     rules: {
       "no-console": "error",
@@ -36,17 +61,6 @@ const globalConfig = tseslint.config(
       },
     },
   },
+  // .astro ファイル用のパーサー (astro-eslint-parser + typescript-eslint) の設定も含まれる
+  astro.configs.recommended,
 )
-
-const astroConfig = tseslint.config(...astro.configs.recommended, {
-  files: ["**/*.astro"],
-  languageOptions: {
-    parser: astroESLintParser,
-    parserOptions: {
-      parser: typescriptESLintParser,
-      extraFileExtensions: [".astro"],
-    },
-  },
-})
-
-export default tseslint.config(...globalConfig, ...astroConfig)

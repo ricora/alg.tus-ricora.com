@@ -15,14 +15,14 @@ export const TOC: Component<TOCProps> = (props) => {
   const headingElements = headings
     .filter((heading) => heading.depth === 2 || heading.depth === 3)
     .map((heading) => (
-      <li class="mb-2 ms-4" id={`toc-${heading.slug}`}>
+      <li class="ms-4 mb-2" id={`toc-${heading.slug}`}>
         <div
           class={twMerge(
             "absolute rounded-full border border-mauve-6 bg-mauve-6 data-[active=true]:border-mauve-8 data-[active=true]:bg-mauve-8",
-            heading.depth === 2 ? "-start-[6px] mt-1.5 size-3" : "-start-[3px] mt-2 size-1.5",
+            heading.depth === 2 ? "inset-s-[-6px] mt-1.5 size-3" : "inset-s-[-3px] mt-2 size-1.5",
           )}
         />
-        <a href={`#${heading.slug}`} class="block max-w-[200px] truncate">
+        <a href={`#${heading.slug}`} class="block max-w-50 truncate">
           <span
             class={twMerge(
               "text-mauve-11 data-[active=true]:text-mauve-12",

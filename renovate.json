@@ -24,6 +24,11 @@
       "matchUpdateTypes": ["minor", "patch", "pin", "digest", "pinDigest"],
       "automerge": true,
       "platformAutomerge": true
+    },
+    {
+      "description": "typescript-eslint などが TypeScript のマイナーバージョンを限定してサポートしているため、TypeScript の更新は自動マージしない",
+      "matchPackageNames": ["typescript"],
+      "automerge": false
     }
   ]
 }

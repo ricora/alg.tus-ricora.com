@@ -1,4 +1,5 @@
-import { z, defineCollection, reference } from "astro:content"
+import { defineCollection, reference } from "astro:content"
+import { z } from "astro/zod"
 import { glob } from "astro/loaders"
 
 // Legacy collectionsと同様に、先頭が"_"のファイルはコレクション対象から除外する。
@@ -21,12 +22,12 @@ export type PostsSchema = z.infer<typeof postsSchema>
 export const membersSchema = z.object({
   name: z.string(),
   description: z.string(),
-  image: z.string().url(),
+  image: z.url(),
   social: z.array(
     z.object({
       label: z.string().optional(),
       icon: z.string().optional(),
-      link: z.string().url(),
+      link: z.url(),
     }),
   ),
   joined_year: z.number().min(1976).max(new Date().getFullYear()),
@@ -43,8 +44,8 @@ export const pagesSchema = z.object({
       z.object({
         title: z.string().optional(),
         description: z.string().optional(),
-        website: z.string().url(),
-        image: z.string().url().optional(),
+        website: z.url(),
+        image: z.url().optional(),
       }),
     )
     .optional(),

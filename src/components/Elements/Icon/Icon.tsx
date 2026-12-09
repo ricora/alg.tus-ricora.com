@@ -2,7 +2,7 @@ import { createResource, type Component, type ComponentProps } from "solid-js"
 import type { IconData, IconName } from "./type"
 import Iconify from "@iconify/iconify/dist/iconify.js"
 import { brandIconCollection } from "@/assets/icons/brand"
-import { Dynamic, NoHydration, isServer, renderToString } from "solid-js/web"
+import { NoHydration, isServer, renderToString } from "solid-js/web"
 
 Iconify.addCollection(brandIconCollection)
 
@@ -30,7 +30,8 @@ const Svg: Component<{ iconData: IconData | undefined; alt: string | undefined }
       style="width:100%"
     >
       {props.alt && <title>{props.alt}</title>}
-      <Dynamic component={props.iconData?.body} />
+      {/* アイコンの SVG 本体 (ビルド時に Iconify から取得した文字列) を挿入する */}
+      <g innerHTML={props.iconData?.body} />
     </svg>
   )
 }

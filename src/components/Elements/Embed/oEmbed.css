@@ -1,3 +1,5 @@
+@reference "../../../styles/global.css";
+
 [data-oembed] > iframe {
-  @apply !mx-auto w-full;
+  @apply mx-auto! w-full;
 }

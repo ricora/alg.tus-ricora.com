@@ -52,12 +52,16 @@ const githubEditUrl = new URL(`edit/main/src/content/posts/${post.id}`, githubRe
 >
   <main class="my-12 flex flex-1">
     <article class="mx-auto">
-      <header class="mx-auto flex max-w-screen-md flex-col items-center gap-6">
+      <header class="mx-auto flex max-w-3xl flex-col items-center gap-6">
         <Icon name={post.data.icon as IconName} class="size-44 rounded-full border bg-bg-default p-8" pagefindImage />
         <h1 class="text-3xl font-bold" data-pagefind-meta="title">{post.data.title}</h1>
         <div class="flex flex-wrap">
-          {categories.map((category) => <CategoryCard id={category.id} />)}
-          {tags.map((tag) => <TagCard id={tag} />)}
+          {categories.map((category) => (
+            <CategoryCard id={category.id} />
+          ))}
+          {tags.map((tag) => (
+            <TagCard id={tag} />
+          ))}
         </div>
         <div class="flex w-full max-w-lg flex-row flex-wrap justify-between text-center">
           <div class="mx-auto my-2">
@@ -66,14 +70,10 @@ const githubEditUrl = new URL(`edit/main/src/content/posts/${post.id}`, githubRe
               {date}
             </div>
           </div>
-          {
-            lastmod && post.data.date.getTime() !== post.data.lastmod?.getTime() && (
-              <div class="mx-auto my-2">
-                <div class="font-bold">最終更新</div>
-                <div>{lastmod}</div>
-              </div>
-            )
-          }
+          {lastmod && post.data.date.getTime() !== post.data.lastmod?.getTime() && <div class="mx-auto my-2">
+            <div class="font-bold">最終更新</div>
+            <div>{lastmod}</div>
+          </div>}
           <div class="mx-auto my-2">
             <div class="font-bold">読了時間</div>
             <div>約 {readingTime} 分</div>
@@ -81,18 +81,14 @@ const githubEditUrl = new URL(`edit/main/src/content/posts/${post.id}`, githubRe
         </div>
       </header>
       <div class="mt-16 flex flex-row gap-5">
-        <section class="prose max-w-screen-md dark:prose-invert">
+        <section class="max-w-3xl typography:prose typography:dark:prose-invert">
           <Content components={mdxComponents} />
         </section>
-        {
-          tocHeadings.length > 0 && (
-            <aside class="relative mx-5 hidden w-56 xl:block">
-              <div class="sticky top-16">
-                <TOC headings={headings} client:idle />
-              </div>
-            </aside>
-          )
-        }
+        {tocHeadings.length > 0 && <aside class="relative mx-5 hidden w-56 xl:block">
+          <div class="sticky top-16">
+            <TOC headings={headings} client:idle />
+          </div>
+        </aside>}
       </div>
       <div class="flex flex-wrap py-4">
         <a

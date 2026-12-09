@@ -9,7 +9,7 @@
 | `src/assets`              | サイト全体でアセットとして使われるファイルを格納する（画像など）               |
 | `src/components/Elements` | サイト全体で使われるコンポーネントを定義する（ボタン、リンクカード、タブなど） |
 | `src/components/SideBar`  | サイドバーのコンポーネントを定義する                                           |
-| `src/components/ui`       | ParkUIによって生成されるコンポーネントを格納する                               |
+| `src/components/ui`       | Park UIをもとにした汎用的なUIコンポーネントを格納する                          |
 | `src/content/members`     | メンバー一覧ページで使われるメンバー情報を格納する                             |
 | `src/content/pages`       | `/about-us`や`/contact`などのページのMDXファイルを格納する                     |
 | `src/content/posts`       | ブログ記事のMDXファイルを格納する                                              |
@@ -126,54 +126,26 @@ import { Icon } from "@/components/Elements/Icon"
 
 #### `src/components/ui`
 
-`src/components/ui`ディレクトリでは、ParkUIによって生成されるコンポーネントを格納します。
+`src/components/ui`ディレクトリでは、[Park UI](https://park-ui.com/)をもとにした汎用的なUIコンポーネントを格納します。
 
-例として、新たに[Button](https://park-ui.com/docs/panda/components/button)コンポーネントを追加する手順を以下に示します。
-基本的には、[Button | Park UI](https://park-ui.com/docs/panda/components/button)のインストール手順に従えば良いです。
+これらのコンポーネントは、[Ark UI](https://ark-ui.com/)のコンポーネントに、Park UIのクラス名（`button--variant_solid`など）を[tailwind-variants](https://www.tailwind-variants.org/)で付与して実装しています。
 
-1. [Installation](https://park-ui.com/docs/panda/components/button#installation)に記載されているスニペットを、`src/components/ui`ディレクトリ内の適切なファイルにコピーします。
+Park UIはTailwind CSSのサポートを終了しており、`@park-ui/tailwind-plugin`はTailwind CSS v4で動作しません。
+そのため、`@park-ui/tailwind-plugin@0.20.1`がTailwind CSS v3で生成していたCSSを`src/styles/park-ui/`に取り込んで使用しています。
+取り込んだCSSには、現在使用しているコンポーネント（`button`、`code`、`drawer`、`switchRecipe`、`tooltip`など）のスタイルのみが含まれます。
 
-   ```tsx
-   // src/components/ui/Button.tsx
+新たにコンポーネントを追加する場合は、Park UIのスニペットは利用できないため、Ark UIのコンポーネントとTailwind CSSのユーティリティクラスを用いて実装してください。
+また、既存のコンポーネントでも、取り込んだCSSに含まれないバリアント（例：`Code`の`variant="ghost"`）はスタイルが適用されません。
 
-   import { type HTMLArkProps, ark } from "@ark-ui/solid"
-   import { splitProps } from "solid-js"
-   import { type VariantProps, tv } from "tailwind-variants"
+#### スタイリングの注意点
 
-   export interface ButtonProps extends ButtonVariantProps, HTMLArkProps<"button"> {}
+Tailwind CSS v4はカスケードレイヤー（`theme`、`base`、`components`、`utilities`）を使用しており、レイヤー外のCSSは常にユーティリティクラスより優先されます。
+v3と同様にユーティリティクラスでスタイルを上書きできるよう、次の規約に従ってください。
 
-   export const Button = (props: ButtonProps) => {
-     const [variantProps, buttonProps] = splitProps(props, ["class", "size", "variant"])
-     return <ark.button class={styles(variantProps)} {...buttonProps} />
-   }
-
-   type ButtonVariantProps = VariantProps<typeof styles>
-
-   const styles = tv(
-     {
-       base: "button",
-       defaultVariants: { variant: "solid", size: "md" },
-       variants: {
-         variant: {
-           solid: "button--variant_solid",
-           outline: "button--variant_outline",
-           ghost: "button--variant_ghost",
-           link: "button--variant_link",
-           subtle: "button--variant_subtle",
-         },
-         size: {
-           xs: "button--size_xs",
-           sm: "button--size_sm",
-           md: "button--size_md",
-           lg: "button--size_lg",
-           xl: "button--size_xl",
-           "2xl": "button--size_2xl",
-         },
-       },
-     },
-     { twMerge: false },
-   )
-   ```
+- `@tailwindcss/typography`の`prose`クラスは、`typography:prose`のように`typography:`バリアントを付けて使用します（例：`typography:prose typography:dark:prose-invert`）。
+  `typography:`を付けないと、`prose`内の要素に付けたユーティリティクラス（例：`<pre class="m-0">`）が`prose`のスタイルに負けてしまいます（[tailwindlabs/tailwindcss#15045](https://github.com/tailwindlabs/tailwindcss/issues/15045)）。
+- 外部ライブラリのCSSは、`@import "..." layer(components);`のようにレイヤーを指定して読み込みます。
+  KaTeXのCSSは、`src/styles/katex.css`経由で読み込んでください。
 
 ### `src/content`
 

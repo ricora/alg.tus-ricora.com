@@ -24,10 +24,10 @@ const redirectToUrl = new URL(path.join("posts", post.id), Astro.site!).href
 ---
 
 <!doctype html>
-<title>Redirecting to: {redirectToUrl}</title><meta http-equiv="refresh" content=`0;url=${redirectToUrl}` /><meta
-  name="robots"
-  content="noindex"
-/><link rel="canonical" href={redirectToUrl} />
+<title>Redirecting to: {redirectToUrl}</title>
+<meta http-equiv="refresh" content=`0;url=${redirectToUrl}` />
+<meta name="robots" content="noindex" />
+<link rel="canonical" href={redirectToUrl} />
 <body>
   <a href={redirectToUrl}>Redirecting from <code>/p/{post.id}/</code> to <code>/posts/{post.id}/</code></a>
 </body>

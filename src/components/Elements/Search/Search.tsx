@@ -9,7 +9,6 @@ import {
   type JSX,
 } from "solid-js"
 import type { PagefindSearchResult, PagefindSearchResults } from "./type"
-import { isDev } from "@/lib/runtime"
 import { twMerge } from "tailwind-merge"
 import "./mark.css"
 import { HeroiconsDocumentText } from "./HeroiconsDocumentText"
@@ -20,8 +19,9 @@ type Pagefind = {
 }
 
 const loadPagefind = async () => {
-  // Because `dist/pagefind/pagefind.js` is generated at build time, we need to use a dynamic import
-  const pagefindPath = isDev ? "../../../../dist/pagefind/pagefind.js" : "/pagefind/pagefind.js"
+  // Because `dist/pagefind/pagefind.js` is generated at build time, we need to use a dynamic import.
+  // In development, `/pagefind/*` is served from `dist/pagefind` by the pagefind integration (src/lib/astro-integrations/pagefind.ts).
+  const pagefindPath = "/pagefind/pagefind.js"
   const pagefind = (await import(/* @vite-ignore */ pagefindPath)) as Pagefind
   pagefind.init()
   return pagefind
@@ -95,7 +95,7 @@ export const Search: Component<SearchProps> = (props) => {
           placeholder="Search..."
           onInput={(e) => setQuery(e.currentTarget.value)}
           onKeyDown={handleKeyDown}
-          class="w-full bg-transparent text-lg font-bold text-fg-default outline-none"
+          class="w-full bg-transparent text-lg font-bold text-fg-default outline-hidden"
         />
       </form>
       <Suspense>
@@ -170,7 +170,7 @@ const SearchResult: Component<SearchResultProps> = (props) => {
     <li>
       <a
         class={twMerge(
-          "flex flex-row gap-5 rounded-lg px-5 py-2 outline-none transition",
+          "flex flex-row gap-5 rounded-lg px-5 py-2 outline-hidden transition",
           props.active && "sm:bg-mauve-a4",
         )}
         href={result()?.raw_url}

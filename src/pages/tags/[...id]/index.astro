@@ -28,30 +28,26 @@ const postsByTag = posts
 ---
 
 <BaseLayout title={tag.title} og={{ url: new URL(path.join("tags", tag.id), Astro.site) }}>
-  <main class="mx-auto flex w-full max-w-screen-lg flex-1 flex-col gap-8 py-12">
+  <main class="mx-auto flex w-full max-w-5xl flex-1 flex-col gap-8 py-12">
     <header class="flex flex-col gap-6">
       <h1 class="text-3xl font-bold sm:text-4xl md:text-5xl">{tag.title}</h1>
-      <p class="text-fg-muted sm:text-lg">
-        "{tag.title}"に関連する{postsByTag.length}件の記事を表示しています。
-      </p>
+      <p class="text-fg-muted sm:text-lg">"{tag.title}"に関連する{postsByTag.length}件の記事を表示しています。</p>
     </header>
     <div class="flex flex-col gap-6">
       <!-- 仮のモックアップ -->
-      {
-        postsByTag.map((post, i) => (
-          <PostCard
-            title={post.data.title}
-            icon={post.data.icon as IconName}
-            id={post.id}
-            body={post.body}
-            tags={post.data.tags ?? []}
-            categories={post.data.categories.map((category) => category.id)}
-            date={post.data.date}
-            lastmod={post.data.lastmod}
-            animationDelay={160 * i}
-          />
-        ))
-      }
+      {postsByTag.map((post, i) => (
+        <PostCard
+          title={post.data.title}
+          icon={post.data.icon as IconName}
+          id={post.id}
+          body={post.body}
+          tags={post.data.tags ?? []}
+          categories={post.data.categories.map((category) => category.id)}
+          date={post.data.date}
+          lastmod={post.data.lastmod}
+          animationDelay={160 * i}
+        />
+      ))}
     </div>
   </main>
 </BaseLayout>

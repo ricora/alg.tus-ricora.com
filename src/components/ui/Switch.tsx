@@ -15,6 +15,7 @@ export const Switch = (props: SwitchProps) => {
 
   return (
     <ArkSwitch.Root class={root()} {...rootProps}>
+      <ArkSwitch.HiddenInput />
       <ArkSwitch.Control class={control()}>
         <ArkSwitch.Thumb class={thumb()} />
       </ArkSwitch.Control>
@@ -27,7 +28,6 @@ export const Switch = (props: SwitchProps) => {
 
 type SwitchVariantProps = VariantProps<typeof styles>
 
-// eslint-disable-next-line tailwindcss/no-custom-classname
 const styles = tv(
   {
     base: "switchRecipe",

@@ -49,7 +49,7 @@ export const LinkMenu: Component<LinkMenuProps> = (props) => {
         </HoverCard.Trigger>
         <HoverCard.Content
           class={twMerge(
-            "absolute left-0 top-16 block w-full border-b bg-bg-canvas",
+            "absolute top-16 left-0 block w-full border-b bg-bg-canvas",
             "data-[state=closed]:animate-reveal-out-to-top data-[state=open]:animate-reveal-in-from-top",
             hidden() ? "hidden" : "block",
           )}
