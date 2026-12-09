@@ -41,7 +41,9 @@ const tabProps: TabsProps = {
     </div>
 
     <div class="flex flex-wrap">
-      {categories.map((category) => <CategoryCard id={category.id} />)}
+      {categories.map((category) => (
+        <CategoryCard id={category.id} />
+      ))}
     </div>
   </main>
 </BaseLayout>

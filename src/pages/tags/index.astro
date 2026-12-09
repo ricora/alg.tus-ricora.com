@@ -41,7 +41,9 @@ const tabProps: TabsProps = {
     </div>
 
     <div class="flex flex-wrap">
-      {tags.map((tag) => <TagCard id={tag.id} />)}
+      {tags.map((tag) => (
+        <TagCard id={tag.id} />
+      ))}
     </div>
   </main>
 </BaseLayout>

@@ -14,11 +14,10 @@
   - [**SolidJS**](https://solidjs.com/) - UI Framework
 - **Component Library**:
   - [**Ark UI**](https://ark-ui.com/) - Headless UI Component Library
-  - [**Park UI**](https://park-ui.com/) - Styled UI Component Library powered by Ark UI
+  - [**Park UI**](https://park-ui.com/) - Styled UI Component Library powered by Ark UI (styles are vendored in `src/styles/park-ui`)
 - **Styling**:
   - [**Tailwind CSS**](https://tailwindcss.com/) - Utility-First CSS Framework
   - [**Radix Colors**](https://radix-ui.com/colors) - Color System
-  - [**PostCSS**](https://postcss.org/) - CSS Post-Processor
 - **Content Rendering**:
   - [**unified**](https://unifiedjs.com/) - Eco-system for processing content (used for rendering MDX)
   - [**KaTeX**](https://katex.org/) - Math typesetting library

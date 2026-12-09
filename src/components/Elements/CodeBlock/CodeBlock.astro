@@ -39,13 +39,11 @@ const {
 ---
 
 <div tabindex={tabIndex} class="my-6 group-data-callout/callout:my-2">
-  {
-    title && (
-      <div class="flex w-fit flex-row items-center gap-2 rounded-t-lg border border-b-0 bg-bg-subtle px-4 py-2 font-mono text-xs">
-        <div>{title}</div>
-      </div>
-    )
-  }
+  {title && <div
+    class="flex w-fit flex-row items-center gap-2 rounded-t-lg border border-b-0 bg-bg-subtle px-4 py-2 font-mono text-xs"
+  >
+    <div>{title}</div>
+  </div>}
   <pre
     data-shiki
     data-diff={diff}
@@ -55,5 +53,6 @@ const {
       "m-0 rounded-none rounded-tr-lg rounded-b-lg border bg-bg-default! p-0 py-4 text-[0.9rem]",
       title ? "" : "rounded-tl-lg",
     )}
-    {style}><slot /></pre>
+    {style}
+  ><slot /></pre>
 </div>

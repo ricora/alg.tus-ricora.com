@@ -101,7 +101,7 @@ export const ChatIntroduction = () => {
 
   return (
     <div
-      ref={observerRef}
+      ref={(el) => (observerRef = el)}
       class={`w-full ${visibleIndex() >= 0 ? "flex animate-in flex-col gap-6 pt-2 duration-700 fade-in" : ""}`}
     >
       <For each={SCRIPT}>

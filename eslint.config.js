@@ -4,14 +4,13 @@ import tseslint from "typescript-eslint"
 import gitignore from "eslint-config-flat-gitignore"
 import eslintConfigPrettier from "eslint-config-prettier"
 import globals from "globals"
-import typescriptESLintParser from "@typescript-eslint/parser"
-import astroESLintParser from "astro-eslint-parser"
+import { defineConfig } from "eslint/config"
 import tailwind from "eslint-plugin-tailwindcss"
 import astro from "eslint-plugin-astro"
 
 const tailwindRecommended = /** @type {import("eslint").Linter.Config} */ (tailwind.configs.recommended)
 
-const globalConfig = tseslint.config(
+export default defineConfig(
   gitignore(),
   eslint.configs.recommended,
   eslintConfigPrettier,
@@ -62,17 +61,6 @@ const globalConfig = tseslint.config(
       },
     },
   },
+  // .astro ファイル用のパーサー (astro-eslint-parser + typescript-eslint) の設定も含まれる
+  astro.configs.recommended,
 )
-
-const astroConfig = tseslint.config(...astro.configs.recommended, {
-  files: ["**/*.astro"],
-  languageOptions: {
-    parser: astroESLintParser,
-    parserOptions: {
-      parser: typescriptESLintParser,
-      extraFileExtensions: [".astro"],
-    },
-  },
-})
-
-export default tseslint.config(...globalConfig, ...astroConfig)
