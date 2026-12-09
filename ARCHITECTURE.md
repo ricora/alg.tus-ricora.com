@@ -135,6 +135,17 @@ Park UIはTailwind CSSのサポートを終了しており、`@park-ui/tailwind-
 取り込んだCSSには、現在使用しているコンポーネント（`button`、`code`、`drawer`、`switchRecipe`、`tooltip`など）のスタイルのみが含まれます。
 
 新たにコンポーネントを追加する場合は、Park UIのスニペットは利用できないため、Ark UIのコンポーネントとTailwind CSSのユーティリティクラスを用いて実装してください。
+また、既存のコンポーネントでも、取り込んだCSSに含まれないバリアント（例：`Code`の`variant="ghost"`）はスタイルが適用されません。
+
+#### スタイリングの注意点
+
+Tailwind CSS v4はカスケードレイヤー（`theme`、`base`、`components`、`utilities`）を使用しており、レイヤー外のCSSは常にユーティリティクラスより優先されます。
+v3と同様にユーティリティクラスでスタイルを上書きできるよう、次の規約に従ってください。
+
+- `@tailwindcss/typography`の`prose`クラスは、`typography:prose`のように`typography:`バリアントを付けて使用します（例：`typography:prose typography:dark:prose-invert`）。
+  `typography:`を付けないと、`prose`内の要素に付けたユーティリティクラス（例：`<pre class="m-0">`）が`prose`のスタイルに負けてしまいます（[tailwindlabs/tailwindcss#15045](https://github.com/tailwindlabs/tailwindcss/issues/15045)）。
+- 外部ライブラリのCSSは、`@import "..." layer(components);`のようにレイヤーを指定して読み込みます。
+  KaTeXのCSSは、`src/styles/katex.css`経由で読み込んでください。
 
 ### `src/content`
 

@@ -12,24 +12,39 @@ export const pagefind = (): AstroIntegration => {
   return {
     name: "pagefind",
     hooks: {
-      "astro:config:setup": ({ config }) => {
+      "astro:config:setup": ({ config, updateConfig, logger }) => {
         outDir = fileURLToPath(config.outDir)
         pagefindDir = path.join(outDir, "pagefind")
-      },
-      "astro:server:setup": async ({ server, logger }) => {
-        if (!existsSync(pagefindDir)) {
-          logger.warn(
-            `pagefind output directory "${pagefindDir}" does not exist. Please run "astro build" before running "astro dev". Otherwise, Pagefind will not work.`,
-          )
-        }
 
-        const pagefindMiddleware = sirv(pagefindDir, { dev: true, etag: true })
+        // NOTE: Astro 7 では astro:server:setup で追加したミドルウェアより先に Astro のルーティングが処理され、
+        // /pagefind/* が動的ルート ([...id]) に一致して 404 になるため、enforce: "pre" の Vite プラグインで登録する
+        updateConfig({
+          vite: {
+            plugins: [
+              {
+                name: "pagefind-dev-server",
+                enforce: "pre",
+                apply: "serve",
+                configureServer(server) {
+                  if (!existsSync(pagefindDir)) {
+                    logger.warn(
+                      `pagefind output directory "${pagefindDir}" does not exist. Please run "astro build" before running "astro dev". Otherwise, Pagefind will not work.`,
+                    )
+                  }
 
-        server.middlewares.use((req, res, next) => {
-          if (req.url?.startsWith("/pagefind")) {
-            return pagefindMiddleware(req, res, next)
-          }
-          return next()
+                  const pagefindMiddleware = sirv(pagefindDir, { dev: true, etag: true })
+
+                  server.middlewares.use((req, res, next) => {
+                    if (req.url?.startsWith("/pagefind/")) {
+                      req.url = req.url.slice("/pagefind".length)
+                      return pagefindMiddleware(req, res, next)
+                    }
+                    return next()
+                  })
+                },
+              },
+            ],
+          },
         })
       },
       "astro:build:done": async ({ logger }) => {
