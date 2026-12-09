@@ -21,7 +21,10 @@ type Pagefind = {
 
 const loadPagefind = async () => {
   // Because `dist/pagefind/pagefind.js` is generated at build time, we need to use a dynamic import
-  const pagefindPath = isDev ? "../../../../dist/pagefind/pagefind.js" : "/pagefind/pagefind.js"
+  // NOTE: Vite 8 (Rolldown) は import() の引数が文字列リテラルの三項演算子だと両方のパスを解決しようとしてビルドに失敗するため、
+  // テンプレートリテラルで実行時にパスを組み立てる
+  const pagefindBase = isDev ? "/dist" : ""
+  const pagefindPath = `${pagefindBase}/pagefind/pagefind.js`
   const pagefind = (await import(/* @vite-ignore */ pagefindPath)) as Pagefind
   pagefind.init()
   return pagefind

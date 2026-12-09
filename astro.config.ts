@@ -2,6 +2,7 @@ import { defineConfig } from "astro/config"
 import tailwindcss from "@tailwindcss/vite"
 import solidJs from "@astrojs/solid-js"
 import mdx from "@astrojs/mdx"
+import { unified } from "@astrojs/markdown-remark"
 import { remarkCallout } from "./src/lib/remark-plugins/remarkCallout"
 import { remarkLinkCard } from "./src/lib/remark-plugins/remarkLinkCard"
 import {
@@ -29,6 +30,8 @@ import { bundledLanguages, createHighlighter } from "shiki"
 // https://astro.build/config
 export default defineConfig({
   site: "https://alg.tus-ricora.com/",
+  // Astro 7 で既定値が "jsx" (インライン要素間の改行・空白を削除する) に変わったため、v6 までと同じ表示を保つ設定を明示する
+  compressHTML: true,
   redirects: {
     // NOTE: Astroのバグで誤ったリダイレクト用のページが生成されるので、解決されるまでこの設定は無効化し、手動でリダイレクト用のページを生成する
     // "/p/[...id]": "/posts/[...id]",
@@ -41,50 +44,53 @@ export default defineConfig({
     plugins: [tailwindcss()],
   },
   markdown: {
-    remarkPlugins: [
-      remarkMath,
-      remarkInlineCode,
-      remarkCallout,
-      remarkMetaString,
-      [
-        remarkEmbed,
-        {
-          transformers: [youTubeTransformer, googleSlidesTransformer, oEmbedTransformer],
-        } satisfies RemarkEmbedOptions,
+    // Astro 7 からデフォルトの Markdown プロセッサが Sätteri になったため、remark/rehype プラグインを使うために unified を明示する
+    processor: unified({
+      remarkPlugins: [
+        remarkMath,
+        remarkInlineCode,
+        remarkCallout,
+        remarkMetaString,
+        [
+          remarkEmbed,
+          {
+            transformers: [youTubeTransformer, googleSlidesTransformer, oEmbedTransformer],
+          } satisfies RemarkEmbedOptions,
+        ],
+        remarkLinkCard,
       ],
-      remarkLinkCard,
-    ],
-    rehypePlugins: [
-      rehypeKatex,
-      [
-        rehypeCustomCode,
-        {
-          propsPrefix: "",
-          shouldExportCodeAsProps: true,
-          highlighter: await createHighlighter({
-            langs: Object.keys(bundledLanguages),
-            themes: ["one-dark-pro", "github-light"],
-          }),
-          codeToHastOptions: {
-            themes: {
+      rehypePlugins: [
+        rehypeKatex,
+        [
+          rehypeCustomCode,
+          {
+            propsPrefix: "",
+            shouldExportCodeAsProps: true,
+            highlighter: await createHighlighter({
+              langs: Object.keys(bundledLanguages),
+              themes: ["one-dark-pro", "github-light"],
+            }),
+            codeToHastOptions: {
               themes: {
-                light: "github-light",
-                dark: "one-dark-pro",
+                themes: {
+                  light: "github-light",
+                  dark: "one-dark-pro",
+                },
               },
+              transformers: (meta) => [
+                transformerLineNumbers(meta, "data"),
+                transformerHighlightLine(meta, "data"),
+                transformerDiff(meta, "data"),
+              ],
             },
-            transformers: (meta) => [
-              transformerLineNumbers(meta, "data"),
-              transformerHighlightLine(meta, "data"),
-              transformerDiff(meta, "data"),
-            ],
-          },
-        } satisfies RehypeCustomCodeOptions,
+          } satisfies RehypeCustomCodeOptions,
+        ],
       ],
-    ],
-    remarkRehype: {
-      footnoteLabel: "脚注",
-      footnoteLabelTagName: "span",
-    },
+      remarkRehype: {
+        footnoteLabel: "脚注",
+        footnoteLabelTagName: "span",
+      },
+    }),
     syntaxHighlight: false,
   },
 })
