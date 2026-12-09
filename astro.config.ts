@@ -1,5 +1,5 @@
 import { defineConfig } from "astro/config"
-import tailwind from "@astrojs/tailwind"
+import tailwindcss from "@tailwindcss/vite"
 import solidJs from "@astrojs/solid-js"
 import mdx from "@astrojs/mdx"
 import { remarkCallout } from "./src/lib/remark-plugins/remarkCallout"
@@ -36,7 +36,10 @@ export default defineConfig({
     "/about-us": "/about",
     "/posts": "/archives",
   },
-  integrations: [tailwind(), solidJs(), mdx(), sitemap(), pagefind()],
+  integrations: [solidJs(), mdx(), sitemap(), pagefind()],
+  vite: {
+    plugins: [tailwindcss()],
+  },
   markdown: {
     remarkPlugins: [
       remarkMath,

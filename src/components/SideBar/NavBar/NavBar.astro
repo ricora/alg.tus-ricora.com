@@ -16,7 +16,7 @@ const { class: className, ...props } = Astro.props
 ---
 
 <header
-  class={twMerge("sticky top-0 backdrop-blur-xl bg-bg-canvas z-30 border-b", className)}
+  class={twMerge("sticky top-0 z-30 border-b bg-bg-canvas backdrop-blur-xl", className)}
   data-pagefind-ignore="all"
   {...props}
 >

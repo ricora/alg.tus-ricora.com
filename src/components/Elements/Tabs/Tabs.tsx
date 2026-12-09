@@ -16,7 +16,7 @@ export const Tabs: Component<TabsProps> = (props) => {
     <nav class="flex gap-3 border-b border-border-default text-sm md:text-lg">
       {props.tabs.map((tab) => {
         return (
-          <span class={twMerge("py-2", tab.isActive && "-mb-[1px] border-b border-mauve-12")}>
+          <span class={twMerge("py-2", tab.isActive && "-mb-px border-b border-mauve-12")}>
             <a
               href={tab.href}
               class={twMerge(

@@ -95,7 +95,7 @@ export const Search: Component<SearchProps> = (props) => {
           placeholder="Search..."
           onInput={(e) => setQuery(e.currentTarget.value)}
           onKeyDown={handleKeyDown}
-          class="w-full bg-transparent text-lg font-bold text-fg-default outline-none"
+          class="w-full bg-transparent text-lg font-bold text-fg-default outline-hidden"
         />
       </form>
       <Suspense>
@@ -170,7 +170,7 @@ const SearchResult: Component<SearchResultProps> = (props) => {
     <li>
       <a
         class={twMerge(
-          "flex flex-row gap-5 rounded-lg px-5 py-2 outline-none transition",
+          "flex flex-row gap-5 rounded-lg px-5 py-2 outline-hidden transition",
           props.active && "sm:bg-mauve-a4",
         )}
         href={result()?.raw_url}

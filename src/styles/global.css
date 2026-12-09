@@ -1,10 +1,72 @@
-@import "tailwindcss/base";
-@import "tailwindcss/components";
-@import "tailwindcss/utilities";
+@import "tailwindcss";
+@import "tw-animate-css";
 
 @import "./radix-color.css";
 
-@import "@park-ui/tailwind-plugin/preset.css";
+/*
+ * Park UI のスタイル
+ *
+ * Park UI は Tailwind CSS のサポートを終了しており、@park-ui/tailwind-plugin は Tailwind CSS v4 で動作しない。
+ * そのため、@park-ui/tailwind-plugin@0.20.1 が Tailwind CSS v3 で生成していた CSS をそのまま取り込んでいる。
+ * v3 と同様にユーティリティクラスで上書きできるよう、components レイヤーに配置する。
+ */
+@import "./park-ui/park-ui.css" layer(components);
+@import "./park-ui/preset.css" layer(components);
+
+@import "./theme.css";
+
+@plugin "@tailwindcss/typography";
+
+@custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
+
+@theme {
+  --font-sans:
+    "LINE Seed JP", ui-sans-serif, system-ui, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol",
+    "Noto Color Emoji";
+  --font-mono:
+    "Juisee", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+
+  --animate-switch-to-right: switch-to-right 0.3s ease-out;
+  --animate-switch-to-left: switch-to-left 0.3s ease-out;
+  --animate-reveal-in-from-top: reveal-in-from-top 0.3s ease-out;
+  --animate-reveal-out-to-top: reveal-out-to-top 0.3s ease-out;
+
+  @keyframes switch-to-right {
+    from {
+      left: 0;
+    }
+    to {
+      left: calc(100% - 1.5rem);
+    }
+  }
+
+  @keyframes switch-to-left {
+    from {
+      left: calc(100% - 1.5rem);
+    }
+    to {
+      left: 0;
+    }
+  }
+
+  @keyframes reveal-in-from-top {
+    0% {
+      clip-path: inset(0 0 100% 0);
+    }
+    100% {
+      clip-path: inset(0 0 0 0);
+    }
+  }
+
+  @keyframes reveal-out-to-top {
+    0% {
+      clip-path: inset(0 0 0 0);
+    }
+    100% {
+      clip-path: inset(0 0 100% 0);
+    }
+  }
+}
 
 @layer base {
   body {
@@ -22,12 +84,18 @@
   body {
     @apply h-full transition-colors duration-500;
   }
+
+  /* Tailwind CSS v4 でボタンのカーソルが default に変更されたため、v3 と同じく pointer にする */
+  button:not(:disabled),
+  [role="button"]:not(:disabled) {
+    cursor: pointer;
+  }
 }
 
 section.footnotes {
   margin-top: 3rem;
   font-size: 0.9rem;
-  color: theme(colors.fg.muted);
+  color: var(--color-fg-muted);
 
   ol > li {
     margin: 0;
@@ -45,14 +113,14 @@ section.footnotes {
 
 span[id="footnote-label"] {
   padding-bottom: 3px;
-  border-bottom: 1px solid theme(colors.fg.muted / 40%);
+  border-bottom: 1px solid --alpha(var(--color-fg-muted) / 40%);
   font-weight: 700;
 }
 
 @font-face {
   font-family: "LINE Seed JP";
   src: url("/fonts/line-seed-jp/LINESeedJP_OTF_Rg.woff2") format("woff2");
-  font-weight: theme(fontWeight.normal);
+  font-weight: 400;
   font-style: normal;
   font-display: swap;
 }
@@ -60,7 +128,7 @@ span[id="footnote-label"] {
 @font-face {
   font-family: "LINE Seed JP";
   src: url("/fonts/line-seed-jp/LINESeedJP_OTF_Bd.woff2") format("woff2");
-  font-weight: theme(fontWeight.bold);
+  font-weight: 700;
   font-style: normal;
   font-display: swap;
 }
@@ -68,7 +136,7 @@ span[id="footnote-label"] {
 @font-face {
   font-family: "LINE Seed JP";
   src: url("/fonts/line-seed-jp/LINESeedJP_OTF_Th.woff2") format("woff2");
-  font-weight: theme(fontWeight.thin);
+  font-weight: 100;
   font-style: normal;
   font-display: swap;
 }
@@ -76,7 +144,7 @@ span[id="footnote-label"] {
 @font-face {
   font-family: "LINE Seed JP";
   src: url("/fonts/line-seed-jp/LINESeedJP_OTF_Eb.woff2") format("woff2");
-  font-weight: theme(fontWeight.extrabold);
+  font-weight: 800;
   font-style: normal;
   font-display: swap;
 }
@@ -84,7 +152,7 @@ span[id="footnote-label"] {
 @font-face {
   font-family: "Juisee";
   src: url("/fonts/juisee/JuiseeHW-Regular.woff2") format("woff2");
-  font-weight: theme(fontWeight.normal);
+  font-weight: 400;
   font-style: normal;
   font-display: swap;
 }
@@ -92,7 +160,7 @@ span[id="footnote-label"] {
 @font-face {
   font-family: "Juisee";
   src: url("/fonts/juisee/JuiseeHW-RegularItalic.woff2") format("woff2");
-  font-weight: theme(fontWeight.normal);
+  font-weight: 400;
   font-style: italic;
   font-display: swap;
 }
@@ -100,7 +168,7 @@ span[id="footnote-label"] {
 @font-face {
   font-family: "Juisee";
   src: url("/fonts/juisee/JuiseeHW-Bold.woff2") format("woff2");
-  font-weight: theme(fontWeight.bold);
+  font-weight: 700;
   font-style: normal;
   font-display: swap;
 }
@@ -108,7 +176,7 @@ span[id="footnote-label"] {
 @font-face {
   font-family: "Juisee";
   src: url("/fonts/juisee/JuiseeHW-BoldItalic.woff2") format("woff2");
-  font-weight: theme(fontWeight.bold);
+  font-weight: 700;
   font-style: italic;
   font-display: swap;
 }

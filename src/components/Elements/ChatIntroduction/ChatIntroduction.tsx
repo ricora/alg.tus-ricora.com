@@ -102,7 +102,7 @@ export const ChatIntroduction = () => {
   return (
     <div
       ref={observerRef}
-      class={`w-full ${visibleIndex() >= 0 ? "flex flex-col gap-6 pt-2 duration-700 animate-in fade-in" : ""}`}
+      class={`w-full ${visibleIndex() >= 0 ? "flex animate-in flex-col gap-6 pt-2 duration-700 fade-in" : ""}`}
     >
       <For each={SCRIPT}>
         {(msg, i) => (
@@ -118,10 +118,10 @@ export const ChatIntroduction = () => {
 
             <div
               class={`max-w-[85%] border border-border-muted bg-bg-muted px-5 py-3 text-fg-default ${
-                msg.role === "user" ? "rounded-2xl rounded-tr-sm" : "rounded-2xl rounded-tl-sm"
+                msg.role === "user" ? "rounded-2xl rounded-tr-xs" : "rounded-2xl rounded-tl-xs"
               }`}
             >
-              <p class="whitespace-pre-wrap text-sm leading-relaxed md:text-base">
+              <p class="text-sm leading-relaxed whitespace-pre-wrap md:text-base">
                 {visibleIndex() === i() && msg.role === "assistant" && isTyping() ? typingText() : ""}
                 {visibleIndex() > i() ||
                 (visibleIndex() === i() && msg.role === "user") ||

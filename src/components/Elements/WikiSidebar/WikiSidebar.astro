@@ -33,7 +33,7 @@ const { sections, variant, currentId } = Astro.props
         return (
           <li>
             <details open={!hasCurrent || isOpen} class="wiki-section group/section">
-              <summary class="flex cursor-pointer list-none items-center justify-between rounded px-2 py-1 font-semibold text-fg-muted transition hover:bg-bg-subtle hover:text-fg-default [&::-webkit-details-marker]:hidden">
+              <summary class="flex cursor-pointer list-none items-center justify-between rounded-sm px-2 py-1 font-semibold text-fg-muted transition hover:bg-bg-subtle hover:text-fg-default [&::-webkit-details-marker]:hidden">
                 <span class:list={["flex-1 pr-2", isCurrentSection ? "text-fg-default" : "text-fg-muted"]}>
                   {section.title}
                 </span>
@@ -49,7 +49,7 @@ const { sections, variant, currentId } = Astro.props
                         <a
                           href={toWikiHref(section.id)}
                           aria-current={isCurrentSection ? "page" : undefined}
-                          class="block rounded px-2 py-1 text-sm text-fg-muted transition hover:bg-bg-subtle hover:text-fg-default aria-[current=page]:bg-bg-subtle aria-[current=page]:font-semibold aria-[current=page]:text-fg-default"
+                          class="block rounded-sm px-2 py-1 text-sm text-fg-muted transition hover:bg-bg-subtle hover:text-fg-default aria-[current=page]:bg-bg-subtle aria-[current=page]:font-semibold aria-[current=page]:text-fg-default"
                         >
                           {section.title}
                         </a>
@@ -60,7 +60,7 @@ const { sections, variant, currentId } = Astro.props
                         <a
                           href={toWikiHref(page.id)}
                           aria-current={page.id === currentId ? "page" : undefined}
-                          class="block rounded px-2 py-1 text-sm text-fg-muted transition hover:bg-bg-subtle hover:text-fg-default aria-[current=page]:bg-bg-subtle aria-[current=page]:font-semibold aria-[current=page]:text-fg-default"
+                          class="block rounded-sm px-2 py-1 text-sm text-fg-muted transition hover:bg-bg-subtle hover:text-fg-default aria-[current=page]:bg-bg-subtle aria-[current=page]:font-semibold aria-[current=page]:text-fg-default"
                         >
                           {page.title}
                         </a>

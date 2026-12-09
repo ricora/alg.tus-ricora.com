@@ -69,7 +69,7 @@ export const FeaturedCarousel: Component<FeaturedCarouselProps> = (props) => {
     <Show when={props.items.length > 0}>
       <div class="flex flex-col gap-3">
         <div class="relative mx-auto w-full overflow-hidden rounded-lg">
-          <div class="relative aspect-[16/9] w-full sm:aspect-[2.5/1]">
+          <div class="relative aspect-video w-full sm:aspect-2.5/1">
             <For each={props.items}>
               {(item, index) => {
                 const pos = () => getSlidePosition(index())
@@ -109,7 +109,7 @@ export const FeaturedCarousel: Component<FeaturedCarouselProps> = (props) => {
                           loading={index() === 0 ? "eager" : "lazy"}
                         />
                         {/* 画像内のテキストの可読性を確保するため、明示的に黒色のグラデーション背景を使用する */}
-                        <div class="absolute inset-x-0 bottom-0 rounded-b-lg bg-gradient-to-t from-black/70 via-black/30 to-transparent p-4 sm:p-6">
+                        <div class="absolute inset-x-0 bottom-0 rounded-b-lg bg-linear-to-t from-black/70 via-black/30 to-transparent p-4 sm:p-6">
                           <h3 class="text-base font-bold text-white sm:text-xl md:text-2xl">{item.title}</h3>
                         </div>
                       </div>
@@ -123,7 +123,7 @@ export const FeaturedCarousel: Component<FeaturedCarouselProps> = (props) => {
               <button
                 type="button"
                 onClick={goToPrev}
-                class="absolute left-2 top-1/2 z-10 flex size-10 -translate-y-1/2 items-center justify-center rounded-full bg-mauve-a8 text-white backdrop-blur-sm transition-all hover:bg-mauve-a9 sm:left-4 sm:size-12"
+                class="absolute top-1/2 left-2 z-10 flex size-10 -translate-y-1/2 items-center justify-center rounded-full bg-mauve-a8 text-white backdrop-blur-xs transition-all hover:bg-mauve-a9 sm:left-4 sm:size-12"
                 aria-label="前のスライド"
               >
                 <Icon name="tabler:chevron-left" class="size-5 sm:size-6" />
@@ -132,7 +132,7 @@ export const FeaturedCarousel: Component<FeaturedCarouselProps> = (props) => {
               <button
                 type="button"
                 onClick={goToNext}
-                class="absolute right-2 top-1/2 z-10 flex size-10 -translate-y-1/2 items-center justify-center rounded-full bg-mauve-a8 text-white backdrop-blur-sm transition-all hover:bg-mauve-a9 sm:right-4 sm:size-12"
+                class="absolute top-1/2 right-2 z-10 flex size-10 -translate-y-1/2 items-center justify-center rounded-full bg-mauve-a8 text-white backdrop-blur-xs transition-all hover:bg-mauve-a9 sm:right-4 sm:size-12"
                 aria-label="次のスライド"
               >
                 <Icon name="tabler:chevron-right" class="size-5 sm:size-6" />

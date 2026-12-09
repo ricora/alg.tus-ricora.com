@@ -1,3 +1,5 @@
+@reference "../../../styles/global.css";
+
 mark {
   @apply bg-transparent font-bold text-blue-9 dark:text-blue-11;
 }

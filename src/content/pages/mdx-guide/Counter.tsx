@@ -9,10 +9,10 @@ export const Counter: Component = () => {
   return (
     <div class="space-x-2">
       <div class="p-2">Count: {count()}</div>
-      <button onClick={increment} class="rounded border p-2 font-mono">
+      <button onClick={increment} class="rounded-sm border p-2 font-mono">
         +1
       </button>
-      <button onClick={decrement} class="rounded border p-2 font-mono">
+      <button onClick={decrement} class="rounded-sm border p-2 font-mono">
         -1
       </button>
     </div>

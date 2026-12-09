@@ -5,6 +5,7 @@ export default {
   printWidth: 120,
   semi: false,
   plugins: ["prettier-plugin-astro", "prettier-plugin-tailwindcss"],
+  tailwindStylesheet: "./src/styles/global.css",
   overrides: [
     {
       files: "*.astro",

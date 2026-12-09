@@ -15,7 +15,7 @@ const sections = getWikiSections(pages)
     url: new URL("/wiki/", Astro.site),
   }}
 >
-  <main class="mx-auto my-8 flex w-full max-w-[1600px] flex-1 gap-6">
+  <main class="mx-auto my-8 flex w-full max-w-400 flex-1 gap-6">
     <aside class="hidden w-80 shrink-0 xl:block">
       <div class="sticky top-24 max-h-[calc(100vh-6rem)] overflow-y-auto">
         <WikiSidebar sections={sections} variant="panel" />

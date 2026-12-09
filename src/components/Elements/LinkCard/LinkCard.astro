@@ -32,13 +32,13 @@ const shouldInvertFavicon = url.hostname.includes("github")
     href={url.href}
     {...props}
   >
-    <div class="flex min-w-0 flex-1 flex-col justify-between gap-2 overflow-auto break-all px-3 md:px-5">
+    <div class="flex min-w-0 flex-1 flex-col justify-between gap-2 overflow-auto px-3 break-all md:px-5">
       <p class="line-clamp-2 font-bold">{title}</p>
       {description && <p class="line-clamp-3 text-xs text-fg-subtle">{description}</p>}
       <div class="flex flex-row items-center gap-2 text-xs">
         {
           favicon ? (
-            <img src={favicon} class={twMerge("inline-block h-4 w-4", shouldInvertFavicon && "dark:invert")} />
+            <img src={favicon} class={twMerge("inline-block size-4", shouldInvertFavicon && "dark:invert")} />
           ) : (
             <Icon name="tabler:world-x" class="size-4" />
           )

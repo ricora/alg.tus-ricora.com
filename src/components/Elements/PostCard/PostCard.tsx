@@ -26,7 +26,7 @@ export const PostCard: Component<PostCardProps> = (props) => {
   return (
     <div
       class={twMerge(
-        "flex flex-row items-center gap-2 rounded-xl bg-bg-default p-4 duration-1000 ease-out animate-in fade-in-0 slide-in-from-bottom-6 hover:bg-bg-muted",
+        "flex animate-in flex-row items-center gap-2 rounded-xl bg-bg-default p-4 duration-1000 ease-out fade-in-0 slide-in-from-bottom-6 hover:bg-bg-muted",
         props.class,
       )}
       style={{
