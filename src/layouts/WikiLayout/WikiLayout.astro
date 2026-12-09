@@ -67,7 +67,7 @@ const { previous, next } = getWikiPrevNext(allPages, page.id)
         <h1 class="text-4xl font-bold" data-pagefind-meta="title">{page.data.title}</h1>
       </header>
 
-      <section class="prose w-full max-w-none dark:prose-invert">
+      <section class="w-full max-w-none typography:prose typography:dark:prose-invert">
         <Content components={mdxComponents} />
 
         <nav class="not-prose mt-12 grid gap-3 border-t border-border-muted pt-6 md:grid-cols-2">

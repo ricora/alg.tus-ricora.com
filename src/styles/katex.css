@@ -1,3 +1,15 @@
+/*
+ * KaTeX のスタイル
+ * v3 と同様にユーティリティクラスで上書きできるよう、components レイヤーに配置する
+ * (Tailwind CSS v4 ではレイヤー外のスタイルが常にユーティリティクラスより優先されるため)
+ *
+ * このファイルは global.css より先に読み込まれることがあるため、
+ * カスケードレイヤーの順序が崩れないように Tailwind CSS と同じ順序を先に宣言する
+ */
+@layer properties, theme, base, components, utilities;
+
+@import "katex/dist/katex.min.css" layer(components);
+
 .katex {
   font-size: 1.1rem !important;
 }

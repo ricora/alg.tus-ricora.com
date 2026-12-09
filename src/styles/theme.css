@@ -2,7 +2,7 @@
  * Tailwind CSS のテーマ定義
  *
  * - 色: Radix Colors のパレット（src/styles/radix-color.css で定義される CSS 変数）と、
- *   Park UI のセマンティックトークン（src/styles/park-ui/park-ui.css で定義される CSS 変数）を参照する。
+ *   Park UI のセマンティックトークン（src/styles/park-ui/ で定義される CSS 変数）を参照する。
  * - Tailwind のデフォルトの色はすべて無効化している。
  */
 @theme inline {

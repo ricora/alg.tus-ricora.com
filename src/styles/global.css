@@ -7,15 +7,33 @@
  * Park UI のスタイル
  *
  * Park UI は Tailwind CSS のサポートを終了しており、@park-ui/tailwind-plugin は Tailwind CSS v4 で動作しない。
- * そのため、@park-ui/tailwind-plugin@0.20.1 が Tailwind CSS v3 で生成していた CSS をそのまま取り込んでいる。
- * v3 と同様にユーティリティクラスで上書きできるよう、components レイヤーに配置する。
+ * そのため、@park-ui/tailwind-plugin@0.20.1 が Tailwind CSS v3 で生成していた CSS を取り込んでいる。
+ * v3 と同じ優先順位になるよう、要素セレクタのグローバルなスタイルは base レイヤーに、
+ * コンポーネントのスタイルは components レイヤーに配置する。
  */
-@import "./park-ui/park-ui.css" layer(components);
-@import "./park-ui/preset.css" layer(components);
+@import "./park-ui/base.css" layer(base);
+@import "./park-ui/preset.css" layer(base);
+@import "./park-ui/components.css" layer(components);
 
 @import "./theme.css";
 
 @plugin "@tailwindcss/typography";
+
+/*
+ * @tailwindcss/typography の prose を、utilities レイヤーの子レイヤーに出力するためのバリアント
+ *
+ * Tailwind CSS v4 では JS プラグインのスタイルが utilities レイヤーに出力されるため、
+ * prose 内の要素に付けたユーティリティクラス (例: <pre class="m-0">) よりも prose のスタイルが優先されてしまう。
+ * (https://github.com/tailwindlabs/tailwindcss/issues/15045)
+ * 子レイヤーに出力することで、v3 と同様にユーティリティクラスを prose より優先させる。
+ *
+ * 使い方: <section class="typography:prose typography:dark:prose-invert">
+ */
+@custom-variant typography {
+  @layer typography {
+    @slot;
+  }
+}
 
 @custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
 

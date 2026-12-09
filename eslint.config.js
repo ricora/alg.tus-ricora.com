@@ -32,7 +32,7 @@ export default defineConfig(
         "warn",
         {
           whitelist: [
-            // src/styles/park-ui/park-ui.css で定義されている Park UI のクラス
+            // src/styles/park-ui/ で定義されている Park UI のクラス
             "(button|code|drawer|switchRecipe|tooltip)(__[a-zA-Z]+)?(--[a-zA-Z]+_[a-zA-Z0-9]+)?",
             // @tailwindcss/typography のクラス
             "not-prose",
