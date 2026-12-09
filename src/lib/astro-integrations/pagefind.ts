@@ -35,11 +35,16 @@ export const pagefind = (): AstroIntegration => {
                   const pagefindMiddleware = sirv(pagefindDir, { dev: true, etag: true })
 
                   server.middlewares.use((req, res, next) => {
-                    if (req.url?.startsWith("/pagefind/")) {
-                      req.url = req.url.slice("/pagefind".length)
-                      return pagefindMiddleware(req, res, next)
-                    }
-                    return next()
+                    const originalUrl = req.url
+                    if (!originalUrl?.startsWith("/pagefind/")) return next()
+
+                    // sirv は pagefindDir をルートとして配信するため、/pagefind の接頭辞を外して渡す
+                    req.url = originalUrl.slice("/pagefind".length)
+                    return pagefindMiddleware(req, res, () => {
+                      // ファイルが見つからなかった場合は、URL を元に戻して後続の処理に渡す
+                      req.url = originalUrl
+                      next()
+                    })
                   })
                 },
               },
