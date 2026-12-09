@@ -15,7 +15,7 @@ export const SearchModal: Component<SearchModalProps> = (props) => {
   createShortcut(["Control", "K"], toggleIsOpen, { preventDefault: true })
 
   return (
-    <Dialog.Root closeOnEscapeKeyDown closeOnInteractOutside open={isOpen()} onOpenChange={(e) => setIsOpen(e.open)}>
+    <Dialog.Root closeOnEscape closeOnInteractOutside open={isOpen()} onOpenChange={(e) => setIsOpen(e.open)}>
       <Dialog.Trigger class="flex flex-row gap-4 rounded-md p-2 text-fg-muted transition hover:bg-bg-muted hover:text-fg-default md:px-4">
         {props.buttonIcon}
         <span class="hidden md:inline-block">検索...</span>

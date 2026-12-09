@@ -15,6 +15,7 @@ export const Switch = (props: SwitchProps) => {
 
   return (
     <ArkSwitch.Root class={root()} {...rootProps}>
+      <ArkSwitch.HiddenInput />
       <ArkSwitch.Control class={control()}>
         <ArkSwitch.Thumb class={thumb()} />
       </ArkSwitch.Control>

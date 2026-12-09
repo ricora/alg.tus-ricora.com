@@ -1,13 +1,19 @@
-import { type HTMLArkProps, ark } from "@ark-ui/solid"
-import { splitProps, type JSX } from "solid-js"
+import { splitProps, type ComponentProps, type JSX, type ValidComponent } from "solid-js"
+import { Dynamic } from "solid-js/web"
 import { type VariantProps, tv } from "tailwind-variants"
 
 export type ButtonProps<T extends keyof JSX.IntrinsicElements> = ButtonVariantProps &
-  HTMLArkProps<T> & { class?: string; as?: T }
+  ComponentProps<T> & { class?: string; as?: T }
 
+/**
+ * ボタン
+ *
+ * `as` で描画する要素を変更できる (例: `<Button as="a" href="/">`)。
+ * Ark UI v3 で `ark.*` の `as` プロップが廃止されたため、このコンポーネント側で処理している。
+ */
 export const Button = <T extends keyof JSX.IntrinsicElements = "button">(props: ButtonProps<T>) => {
-  const [variantProps, buttonProps] = splitProps(props, ["class", "size", "variant"])
-  return <ark.button class={styles(variantProps)} {...buttonProps} />
+  const [variantProps, local, buttonProps] = splitProps(props, ["class", "size", "variant"], ["as"])
+  return <Dynamic component={(local.as ?? "button") as ValidComponent} class={styles(variantProps)} {...buttonProps} />
 }
 
 type ButtonVariantProps = VariantProps<typeof styles>
